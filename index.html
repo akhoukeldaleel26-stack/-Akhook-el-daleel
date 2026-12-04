@@ -407,10 +407,10 @@
             </div>
             <input id="simBudgetSlider" type="range" min="50" max="3000" step="25" value="500" oninput="syncBudget(this.value)" class="w-full mt-3 accent-amberBrand cursor-pointer" />
             <div class="grid grid-cols-4 gap-2 mt-3">
-              <button type="button" onclick="syncBudget(200); runSimulator()" class="py-1.5 rounded-xl bg-slate-100 hover:bg-navy hover:text-white text-xs font-extrabold text-slate-700 tabular-nums transition">200 ج</button>
-              <button type="button" onclick="syncBudget(500); runSimulator()" class="py-1.5 rounded-xl bg-slate-100 hover:bg-navy hover:text-white text-xs font-extrabold text-slate-700 tabular-nums transition">500 ج</button>
-              <button type="button" onclick="syncBudget(1500); runSimulator()" class="py-1.5 rounded-xl bg-slate-100 hover:bg-navy hover:text-white text-xs font-extrabold text-slate-700 tabular-nums transition">1500 ج</button>
-              <button type="button" onclick="syncBudget(2500); runSimulator()" class="py-1.5 rounded-xl bg-slate-100 hover:bg-navy hover:text-white text-xs font-extrabold text-slate-700 tabular-nums transition">2500 ج</button>
+              <button type="button" onclick="syncBudget(200)" class="py-1.5 rounded-xl bg-slate-100 hover:bg-navy hover:text-white text-xs font-extrabold text-slate-700 tabular-nums transition">200 ج</button>
+              <button type="button" onclick="syncBudget(500)" class="py-1.5 rounded-xl bg-slate-100 hover:bg-navy hover:text-white text-xs font-extrabold text-slate-700 tabular-nums transition">500 ج</button>
+              <button type="button" onclick="syncBudget(1500)" class="py-1.5 rounded-xl bg-slate-100 hover:bg-navy hover:text-white text-xs font-extrabold text-slate-700 tabular-nums transition">1500 ج</button>
+              <button type="button" onclick="syncBudget(2500)" class="py-1.5 rounded-xl bg-slate-100 hover:bg-navy hover:text-white text-xs font-extrabold text-slate-700 tabular-nums transition">2500 ج</button>
             </div>
           </div>
 
@@ -421,7 +421,7 @@
               <div id="simTransportHint" class="text-xs text-slate-500 mt-0.5 tabular-nums">مخصص المواصلات: 75 ج · الخطة تغطي 70%–85%</div>
             </div>
             <label class="relative inline-flex items-center cursor-pointer">
-              <input id="simTransportToggle" type="checkbox" checked onchange="updateTransportHint(); runSimulator()" class="sr-only peer" />
+              <input id="simTransportToggle" type="checkbox" checked onchange="updateTransportHint() " class="sr-only peer" />
               <div class="w-12 h-7 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:-translate-x-5 after:content-[''] after:absolute after:top-1 after:right-1 after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emeraldBrand"></div>
             </label>
           </div>
@@ -969,7 +969,14 @@
       }
 
       updateMerchantCategories();
-      runSimulator();
+      document.getElementById('simSummaryBadge').innerText = 'بانتظار توليد الخطة';
+document.getElementById('simBudgetBar').innerHTML = '<div style="width:100%" class="bg-slate-200 h-full"></div>';
+document.getElementById('simLegend').innerHTML = '<span class="text-slate-500">حدد ميزانيتك واضغط على «ولّد خطة خروجة جديدة» لعرض التوزيع</span>';
+document.getElementById('simStopsContainer').innerHTML = `
+  <div class="p-6 rounded-2xl bg-slate-50 border border-dashed border-slate-300 text-center text-sm text-slate-500">
+    أدخل الميزانية المناسبة لك، ثم اضغط على زر <strong>«ولّد خطة خروجة جديدة»</strong> لاقتراح خطة محطات متكاملة في أسيوط.
+  </div>
+`;
       updateLeadBadge();
     });
 
