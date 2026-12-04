@@ -256,9 +256,9 @@
         <div class="w-12 h-12 rounded-2xl bg-navy/10 text-navy flex items-center justify-center mb-4">
           <i data-lucide="layout-grid" class="w-6 h-6"></i>
         </div>
-        <h3 class="font-extrabold text-lg text-slate-900 mb-2">دليل شامل بـ 8 قطاعات منظمة</h3>
+        <h3 class="font-extrabold text-lg text-slate-900 mb-2">دليل شامل لكل القطاعات المنظمة</h3>
         <p class="text-sm text-slate-600 leading-relaxed">
-          مطاعم وكافيهات، بقالة وسوبر ماركت، أماكن عامة وترفيهية، معالم أسيوط السياحية، دور العبادة (بمواعيد الصلاة ومصلى السيدات بدون أسعار)، خدمات طبية، مكتبات طلابية، وصيانة يومية.
+         مثل مطاعم وكافيهات، بقالة وسوبر ماركت، أماكن عامة وترفيهية، معالم أسيوط السياحية، دور العبادة (بمواعيد الصلاة ومصلى السيدات بدون أسعار)، خدمات طبية، مكتبات طلابية، وصيانة يومية.
         </p>
       </div>
 
@@ -1058,62 +1058,87 @@
       document.getElementById('simTransportHint').innerText = hint;
     }
 
-    function runSimulator() {
+   function runSimulator() {
       simSeed++;
       const budget = Math.max(50, parseInt(document.getElementById('simBudgetInput').value || 500, 10));
       const useTransport = document.getElementById('simTransportToggle').checked;
       const transportCost = useTransport ? Math.round(budget * 0.15) : 0;
       const available = budget - transportCost;
+      const targetMin = useTransport ? Math.round(available * 0.72) : Math.round(budget * 0.92);
 
-      // Filter & rotate venues deterministically with simSeed
       let pool = [...sampleVenues];
       if (budget < 250) {
         pool = pool.filter(v => v.tier === 'low');
       } else if (budget < 850) {
         pool = pool.filter(v => v.tier === 'low' || v.tier === 'mid');
       }
-      // Rotate array
-      const rot = simSeed % pool.length;
-      pool = pool.slice(rot).concat(pool.slice(0, rot));
+
+      if (budget >= 700) {
+        pool.sort((a, b) => {
+          const pa = a.discount > 0 ? Math.round(a.price * (1 - a.discount / 100)) : a.price;
+          const pb = b.discount > 0 ? Math.round(b.price * (1 - b.discount / 100)) : b.price;
+          return pb - pa;
+        });
+        const r2 = simSeed % Math.min(3, pool.length);
+        pool = pool.slice(r2).concat(pool.slice(0, r2));
+      } else {
+        const rot = simSeed % pool.length;
+        pool = pool.slice(rot).concat(pool.slice(0, rot));
+      }
 
       let selected = [];
       let spentOnStops = 0;
-      const multiplier = budget >= 2000 ? Math.max(2, Math.floor(budget / 800)) : 1;
 
       for (const v of pool) {
         if (selected.length >= 3) break;
         const unitPrice = v.discount > 0 ? Math.round(v.price * (1 - v.discount / 100)) : v.price;
-        const cost = selected.length === 0 && multiplier > 1 ? unitPrice * multiplier : unitPrice;
-        if (spentOnStops + cost <= available) {
-          selected.push({
-            ...v,
-            finalCost: cost,
-            labelSuffix: selected.length === 0 && multiplier > 1 ? ` (باقة جماعية × ${multiplier})` : ''
-          });
-          spentOnStops += cost;
+        if (spentOnStops + unitPrice <= available) {
+          selected.push({ ...v, unitPrice, qty: 1, finalCost: unitPrice });
+          spentOnStops += unitPrice;
         }
       }
 
       if (selected.length === 0) {
-        const fallbackCost = Math.max(35, Math.round(available * 0.8));
+        const fallbackCost = Math.max(35, Math.round(available * 0.9));
         selected.push({
           name: 'كشري وحلواني السلطان',
           category: 'مطعم شعبي وحلويات',
           item: 'وجبة اقتصادية ذكية',
           discount: 15,
           tag: 'على قد الإيد',
-          finalCost: fallbackCost,
-          labelSuffix: ''
+          unitPrice: fallbackCost,
+          qty: 1,
+          finalCost: fallbackCost
         });
         spentOnStops = fallbackCost;
       }
+
+      let guard = 0;
+      while (spentOnStops < targetMin && guard < 25) {
+        guard++;
+        let added = false;
+        for (const s of selected) {
+          if (spentOnStops + s.unitPrice <= available) {
+            s.qty += 1;
+            s.finalCost += s.unitPrice;
+            spentOnStops += s.unitPrice;
+            added = true;
+            if (spentOnStops >= targetMin) break;
+          }
+        }
+        if (!added) break;
+      }
+
+      selected = selected.map(s => ({
+        ...s,
+        labelSuffix: s.qty === 2 ? ' (لشخصين)' : (s.qty > 2 ? ` (باقة شلة × ${s.qty})` : '')
+      }));
 
       const totalSpent = spentOnStops + transportCost;
       const remaining = Math.max(0, budget - totalSpent);
 
       document.getElementById('simSummaryBadge').innerText = `الإجمالي: ${totalSpent} من ${budget} ج`;
 
-      // Render Bar & Legend
       const colors = ['bg-navy', 'bg-emeraldBrand', 'bg-orangeBrand'];
       let barHtml = '';
       let legendHtml = '';
@@ -1134,7 +1159,6 @@
       document.getElementById('simBudgetBar').innerHTML = barHtml;
       document.getElementById('simLegend').innerHTML = legendHtml;
 
-      // Render Stop Cards
       document.getElementById('simStopsContainer').innerHTML = selected.map((s, idx) => `
         <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
           <div>
@@ -1151,7 +1175,6 @@
         </div>
       `).join('');
     }
-
     // 4. Merchant Dashboard Screen Switcher
     const merchantScreens = {
       restaurant: {
