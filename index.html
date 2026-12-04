@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أخوك الدليل — الدليل المحلي الذكي لأسيوط وأسيوط الجديدة</title>
+  <meta name="description" content="دليلك الموثوق في أسيوط وأسيوط الجديدة للأماكن والخدمات والخصومات، ومخطط الخروجات العشوائي الذكي بالميزانية، ولوحة تحليلات متكاملة للتجار ومقدمي الخدمات." />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+
+  <!-- Google Fonts: Cairo & Tajawal -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS v4 CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'Tajawal', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              DEFAULT: '#1B3B82',
+              dark: '#0F1E45',
+              hover: '#142d66',
+            },
+            emeraldBrand: {
+              DEFAULT: '#10805A',
+              hover: '#0d6b4b',
+            },
+            amberBrand: {
+              DEFAULT: '#F59E0B',
+              hover: '#d98a07',
+            },
+            orangeBrand: {
+              DEFAULT: '#E86A25',
+              hover: '#cf5919',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    body {
+      font-family: 'Cairo', 'Tajawal', system-ui, sans-serif;
+      overflow-x: hidden;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+    }
+    .phone-frame {
+      box-shadow: 0 25px 60px -15px rgba(15, 30, 69, 0.28);
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="antialiased selection:bg-amberBrand/30 selection:text-navy-dark">
+
+  <!-- =====================================================================
+       إعدادات الربط السريع (عدّل القيم هنا فقط عند الحاجة)
+       ===================================================================== -->
+  <script>
+    const CONFIG = {
+      // 1. الصق هنا رابط Web App من Google Apps Script لربط الفورم بـ Google Sheet مباشرة:
+      GOOGLE_SCRIPT_URL: "",
+
+      // 2. رابط البروتوتايب الحي على Google AI Studio (اختياري):
+      PROTOTYPE_URL: "",
+
+      // 3. بيانات التواصل الرسمية (تظهر في الفوتر وزر الواتساب):
+      WHATSAPP_NUMBER: "201027382009",
+      WHATSAPP_DISPLAY: "01027382009",
+      CONTACT_EMAIL: "Akhoukeldaleel26@gmail.com",
+
+      // 4. روابط السوشيال ميديا الرسمية:
+      FACEBOOK_URL: "https://www.facebook.com/share/1JeyBwJ2S2/",
+      TIKTOK_URL: "https://www.tiktok.com/@akhoukeldaleel26?is_from_webapp=1&sender_device=pc"
+    };
+  </script>
+
+  <!-- =====================================================================
+       1. الشريط العلوي (Navbar)
+       ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <a href="#" class="flex items-center gap-3 group">
+        <img src="assets/logo.png" alt="شعار أخوك الدليل" class="w-10 h-10 rounded-xl object-cover border border-slate-200 shadow-sm group-hover:scale-105 transition" />
+        <div>
+          <span class="block font-extrabold text-lg text-navy leading-tight">أخوك الدليل</span>
+          <span class="block text-[11px] font-semibold text-slate-500">أسيوط وأسيوط الجديدة</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-bold text-slate-600">
+        <a href="#features" class="hover:text-navy transition">المميزات</a>
+        <a href="#simulator" class="hover:text-navy transition">جرّب الصندوق الذكي</a>
+        <a href="#merchants" class="hover:text-navy transition">للتجار والعيادات</a>
+        <a href="#pricing" class="hover:text-navy transition">باقات الرواد</a>
+        <a href="#faq" class="hover:text-navy transition">الأسئلة الشائعة</a>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2">
+        <button onclick="openLeadsModal()" title="معاينة التسجيلات المحفوظة" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 transition">
+          <i data-lucide="sheet" class="w-4 h-4 text-emeraldBrand"></i>
+          <span>سجل الشيت (<span id="navLeadCount" class="tabular-nums">0</span>)</span>
+        </button>
+        <a href="#register" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold text-white bg-navy hover:bg-navy-hover shadow-sm transition">
+          <span>سجّل الآن</span>
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       2. الواجهة الرئيسية (Hero Section)
+       ===================================================================== -->
+  <section class="relative overflow-hidden bg-gradient-to-b from-navy-dark via-navy to-[#1e4394] text-white pt-10 pb-16 lg:py-20">
+    <!-- Subtle Decorative Circles -->
+    <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-amberBrand/10 blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 right-0 w-96 h-96 rounded-full bg-emeraldBrand/15 blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+
+        <!-- Right Column: Value Proposition & CTAs -->
+        <div class="lg:col-span-7 text-right space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-amberBrand text-xs sm:text-sm font-bold">
+            <i data-lucide="map-pin" class="w-4 h-4"></i>
+            <span>الانطلاق الأول: محافظة أسيوط ومدينة أسيوط الجديدة</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black leading-tight tracking-tight">
+            دليلك الذكي في أسيوط..
+            <span class="block text-amberBrand mt-1">اعرف المنيو والعروض، احجز موعدك، وخطط خروحتك على قد ميزانيتك!</span>
+          </h1>
+
+          <p class="text-slate-200 text-base sm:text-lg leading-relaxed max-w-2xl">
+            بدل ما تضيع وقتك في السؤال في الجروبات وتحتار تخرج فين مع الشلة؛ <strong>«أخوك الدليل»</strong> بيجمع لك 8 قطاعات متخصصة بأسعار حقيقية، خصومات حصرية، وحجز مباشر للعيادات والخدمات، مع صندوق خروجات عشوائي يظبط طلعتك بالمليم.
+          </p>
+
+          <!-- Primary & Secondary CTAs -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+            <a href="#register" onclick="switchRegisterTab('individual')" class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-amberBrand hover:bg-amberBrand-hover text-navy-dark font-black text-base shadow-lg shadow-amberBrand/25 transition">
+              <i data-lucide="bell-ring" class="w-5 h-5"></i>
+              <span>سجّل في قائمة انتظار الأفراد</span>
+            </a>
+            <a href="#register" onclick="switchRegisterTab('merchant')" class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-emeraldBrand hover:bg-emeraldBrand-hover text-white font-extrabold text-base shadow-lg shadow-emeraldBrand/25 transition">
+              <i data-lucide="store" class="w-5 h-5"></i>
+              <span>سجّل نشاطك مجاناً (رواد أسيوط)</span>
+            </a>
+          </div>
+
+          <!-- Prototype Link if Configured -->
+          <div id="prototypeBanner" class="hidden pt-1">
+            <a id="prototypeLink" href="#" target="_blank" class="inline-flex items-center gap-2 text-sm font-bold text-amberBrand hover:underline">
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+              <span>أو جرّب النسخة التفاعلية الأولية (Prototype) مباشرة الآن</span>
+            </a>
+          </div>
+
+          <!-- Trust Metrics Strip -->
+          <div class="grid grid-cols-3 gap-3 sm:gap-5 pt-4 border-t border-white/15 max-w-xl">
+            <div>
+              <div class="text-xl sm:text-2xl font-black text-amberBrand tabular-nums">8 قطاعات</div>
+              <div class="text-xs text-slate-300">مطاعم، طب، صيانة، سياحة، عبادة ومكتبات</div>
+            </div>
+            <div>
+              <div class="text-xl sm:text-2xl font-black text-emerald-400 tabular-nums">خصم 100%</div>
+              <div class="text-xs text-slate-300">مجاني تماماً لرواد البداية من التجار</div>
+            </div>
+            <div>
+              <div class="text-xl sm:text-2xl font-black text-white tabular-nums">من 50 ج.م</div>
+              <div class="text-xs text-slate-300">تخطيط خروجات ذكي شامل المواصلات</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Left Column: Interactive Mobile App Showcase -->
+        <div class="lg:col-span-5 flex flex-col items-center">
+          <!-- Screen Switcher Pills -->
+          <div class="flex flex-wrap justify-center gap-1.5 mb-4 bg-white/10 p-1.5 rounded-2xl border border-white/15">
+            <button onclick="setHeroScreen('home')" id="heroTab-home" class="hero-tab px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amberBrand text-navy-dark transition">الدليل الرئيسي</button>
+            <button onclick="setHeroScreen('outing')" id="heroTab-outing" class="hero-tab px-3 py-1.5 rounded-xl text-xs font-bold text-white hover:bg-white/10 transition">الصندوق الذكي</button>
+            <button onclick="setHeroScreen('discounts')" id="heroTab-discounts" class="hero-tab px-3 py-1.5 rounded-xl text-xs font-bold text-white hover:bg-white/10 transition">الخصومات</button>
+            <button onclick="setHeroScreen('restaurant')" id="heroTab-restaurant" class="hero-tab px-3 py-1.5 rounded-xl text-xs font-bold text-white hover:bg-white/10 transition">منيو مطعم</button>
+            <button onclick="setHeroScreen('clinic')" id="heroTab-clinic" class="hero-tab px-3 py-1.5 rounded-xl text-xs font-bold text-white hover:bg-white/10 transition">حجز عيادة</button>
+          </div>
+
+          <!-- Phone Frame -->
+          <div class="relative w-full max-w-[330px] bg-slate-900 rounded-[2.5rem] p-3 border-4 border-slate-700/80 phone-frame">
+            <div class="w-24 h-4 bg-slate-900 rounded-b-xl mx-auto mb-1.5"></div>
+            <div class="bg-white rounded-[1.8rem] overflow-hidden relative group">
+              <img id="heroScreenImg" src="assets/home.png" alt="لقطة من تطبيق أخوك الدليل" class="w-full h-[460px] object-cover object-top transition duration-300 cursor-zoom-in" onclick="openLightbox(this.src, document.getElementById('heroScreenCaption').innerText)" />
+              <button onclick="openLightbox(document.getElementById('heroScreenImg').src, document.getElementById('heroScreenCaption').innerText)" class="absolute bottom-3 left-3 bg-navy-dark/85 text-white text-xs font-bold px-3 py-1.5 rounded-xl flex items-center gap-1.5 opacity-90 hover:opacity-100 transition">
+                <i data-lucide="maximize-2" class="w-3.5 h-3.5 text-amberBrand"></i>
+                <span>تكبير الشاشة</span>
+              </button>
+            </div>
+          </div>
+          <p id="heroScreenCaption" class="text-xs text-slate-200 font-semibold mt-3 text-center">
+            الشاشة الرئيسية: 8 قطاعات منظمة وشريط بحث فوري في أسيوط وأسيوط الجديدة
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       3. استكشف المميزات (تبويب الأفراد vs التجار ومقدمي الخدمات)
+       ===================================================================== -->
+  <section id="features" class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto mb-10">
+      <span class="inline-block px-3 py-1 rounded-full bg-navy/10 text-navy text-xs font-extrabold mb-2">منظومة متكاملة للطرفين</span>
+      <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900">إزاي «أخوك الدليل» بيخدمك؟</h2>
+      <p class="text-slate-600 mt-2 text-sm sm:text-base">اختار صفتك عشان تشوف المميزات المبنية خصيصاً ليك في النسخة الأولية (MVP)</p>
+
+      <!-- Audience Switcher -->
+      <div class="inline-flex p-1.5 bg-slate-200/80 rounded-2xl mt-6">
+        <button onclick="switchAudience('users')" id="audBtn-users" class="px-5 py-2.5 rounded-xl text-sm font-extrabold bg-navy text-white shadow-sm transition flex items-center gap-2">
+          <i data-lucide="users" class="w-4 h-4"></i>
+          <span>للأفراد والشباب</span>
+        </button>
+        <button onclick="switchAudience('merchants')" id="audBtn-merchants" class="px-5 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:text-navy transition flex items-center gap-2">
+          <i data-lucide="briefcase" class="w-4 h-4"></i>
+          <span>للتجار ومقدمي الخدمات</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Audience 1: Users Grid -->
+    <div id="audContent-users" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm hover:shadow-md transition">
+        <div class="w-12 h-12 rounded-2xl bg-navy/10 text-navy flex items-center justify-center mb-4">
+          <i data-lucide="layout-grid" class="w-6 h-6"></i>
+        </div>
+        <h3 class="font-extrabold text-lg text-slate-900 mb-2">دليل شامل بـ 8 قطاعات منظمة</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          مطاعم وكافيهات، بقالة وسوبر ماركت، أماكن عامة وترفيهية، معالم أسيوط السياحية، دور العبادة (بمواعيد الصلاة ومصلى السيدات بدون أسعار)، خدمات طبية، مكتبات طلابية، وصيانة يومية.
+        </p>
+      </div>
+
+      <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm hover:shadow-md transition">
+        <div class="w-12 h-12 rounded-2xl bg-amberBrand/15 text-amberBrand-hover flex items-center justify-center mb-4">
+          <i data-lucide="sparkles" class="w-6 h-6"></i>
+        </div>
+        <h3 class="font-extrabold text-lg text-slate-900 mb-2">صندوق الخروجات العشوائي الذكي</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          اكتب ميزانيتك بداية من 50 جنيه وبدون سقف، وفعّل خصم الـ 15% للمواصلات لو حابب؛ والتطبيق هيقترح لك خطة خروجة متكاملة من عدة محطات بدون تكرار ومع كارت ذكرى تحفظه في حسابك.
+        </p>
+      </div>
+
+      <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm hover:shadow-md transition">
+        <div class="w-12 h-12 rounded-2xl bg-orangeBrand/15 text-orangeBrand flex items-center justify-center mb-4">
+          <i data-lucide="percent" class="w-6 h-6"></i>
+        </div>
+        <h3 class="font-extrabold text-lg text-slate-900 mb-2">الخصومات والعروض في كل مكان</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          صندوق برتقالي مخصص يجمع كل العروض الحصرية في أسيوط مع فلاتر حسب القطاع، بالإضافة لظهور شارة الخصم تلقائياً على بطاقة المكان وأثناء حساب ميزانية خروحتك.
+        </p>
+      </div>
+
+      <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm hover:shadow-md transition">
+        <div class="w-12 h-12 rounded-2xl bg-emeraldBrand/15 text-emeraldBrand flex items-center justify-center mb-4">
+          <i data-lucide="calendar-check" class="w-6 h-6"></i>
+        </div>
+        <h3 class="font-extrabold text-lg text-slate-900 mb-2">حجز العيادات والخدمات بوضوح</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          اعرف سعر الكشف ومواعيد العمل قبل ما تتحرك، واحجز موعدك مباشرة من التطبيق للأماكن المفعّلة للحجز (<span class="font-bold text-emeraldBrand">ON</span>)، أو اتصل بضغطة زر للأماكن المتاحة هاتفياً فقط.
+        </p>
+      </div>
+
+      <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm hover:shadow-md transition">
+        <div class="w-12 h-12 rounded-2xl bg-navy/10 text-navy flex items-center justify-center mb-4">
+          <i data-lucide="award" class="w-6 h-6"></i>
+        </div>
+        <h3 class="font-extrabold text-lg text-slate-900 mb-2">ألقاب واقعية بدل التقييمات الوهمية</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          كل قطاع ليه ألقاب حقيقية تعبّر عن تجربة أهل أسيوط زي: <em>«أكله يشرّف»</em>، <em>«قعدة شلة رايقة»</em>، <em>«دقة في المواعيد»</em>، أو <em>«شغل نضيف وأمين»</em> عشان تختار وإنت مطمّن.
+        </p>
+      </div>
+
+      <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm hover:shadow-md transition">
+        <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-700 flex items-center justify-center mb-4">
+          <i data-lucide="receipt" class="w-6 h-6"></i>
+        </div>
+        <h3 class="font-extrabold text-lg text-slate-900 mb-2">منيو كامل ومتوسط أسعار واضح</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          لا مفاجآت في الحساب! تصفح صور المنيو وقائمة الأصناف التفصيلية ومتوسط أسعار كل قسم في المطاعم والكافيهات ومراكز الصيانة قبل الزيارة.
+        </p>
+      </div>
+    </div>
+
+    <!-- Audience 2: Merchants Grid (Hidden initially) -->
+    <div id="audContent-merchants" class="hidden grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm hover:shadow-md transition">
+        <div class="w-12 h-12 rounded-2xl bg-navy/10 text-navy flex items-center justify-center mb-4">
+          <i data-lucide="sliders-horizontal" class="w-6 h-6"></i>
+        </div>
+        <h3 class="font-extrabold text-lg text-slate-900 mb-2">لوحة تحكم تتكيّف مع نشاطك</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          سواء كنت <strong>«بائع منتج»</strong> (مطعم، كافيه، بقالة، مكتبة، ترفيه) أو <strong>«مقدم خدمة»</strong> (عيادة، مركز صيانة)؛ لوحتك مصممة لإدارة منيوهاتك، أسعارك، عروضك، ومواعيدك في ثوانٍ.
+        </p>
+      </div>
+
+      <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm hover:shadow-md transition">
+        <div class="w-12 h-12 rounded-2xl bg-emeraldBrand/15 text-emeraldBrand flex items-center justify-center mb-4">
+          <i data-lucide="folder-plus" class="w-6 h-6"></i>
+        </div>
+        <h3 class="font-extrabold text-lg text-slate-900 mb-2">إضافة قسم جديد غير مصنف</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          نشاطك جديد ومش موجود في القائمة المنسدلة؟ تقدر تختار <em>«خدمات / أنشطة أخرى»</em> وتكتب اسم تخصصك، وبعد مراجعة الإدارة بيظهر لك كمربع مستقل في الشاشة الرئيسية!
+        </p>
+      </div>
+
+      <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm hover:shadow-md transition">
+        <div class="w-12 h-12 rounded-2xl bg-amberBrand/15 text-amberBrand-hover flex items-center justify-center mb-4">
+          <i data-lucide="bar-chart-3" class="w-6 h-6"></i>
+        </div>
+        <h3 class="font-extrabold text-lg text-slate-900 mb-2">تحليلات ومقارنة مع متوسط الفئة</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          تابع زياراتك الأسبوعية بالرسم البياني، اعرف ترتيبك المحلي وسط منافسينك في نفس الفئة في أسيوط، واستقبل تنبيهات ذكية لو أسعارك أو زياراتك محتاجة تحرك تسويقي.
+        </p>
+      </div>
+
+      <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm hover:shadow-md transition">
+        <div class="w-12 h-12 rounded-2xl bg-orangeBrand/15 text-orangeBrand flex items-center justify-center mb-4">
+          <i data-lucide="message-square-heart" class="w-6 h-6"></i>
+        </div>
+        <h3 class="font-extrabold text-lg text-slate-900 mb-2">تصنيف ذكي لآراء ومقترحات العملاء</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          التطبيق بيصنّف تعليقات الزوار تلقائياً إلى <strong>إيجابي</strong>، <strong>سلبي</strong>، و<strong>مقترح</strong> مع توصية عملية تساعدك تطوّر خدمتك وتكسب ثقة عملاء جدد.
+        </p>
+      </div>
+
+      <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm hover:shadow-md transition">
+        <div class="w-12 h-12 rounded-2xl bg-emeraldBrand/15 text-emeraldBrand flex items-center justify-center mb-4">
+          <i data-lucide="shield-check" class="w-6 h-6"></i>
+        </div>
+        <h3 class="font-extrabold text-lg text-slate-900 mb-2">إدارة الحجوزات بخصوصية تامة</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          تحكم في فتح أو إغلاق الحجز (<span class="font-bold text-emeraldBrand">ON/OFF</span>) في أي وقت، واستقبل الطلبات في صندوق منظم يحجب بيانات تواصل العميل حتى تؤكد الموعد.
+        </p>
+      </div>
+
+      <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm hover:shadow-md transition">
+        <div class="w-12 h-12 rounded-2xl bg-navy/10 text-navy flex items-center justify-center mb-4">
+          <i data-lucide="gift" class="w-6 h-6"></i>
+        </div>
+        <h3 class="font-extrabold text-lg text-slate-900 mb-2">مجاني 100% لرواد البداية في أسيوط</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          انضم ضمن رواد البداية واحصل على خصم 100% على كافة الباقات الشهرية لحد ما نوصل لـ 2,500 مستخدم نشط، مع عمولة رمزية 1% فقط على الحجوزات المؤكدة.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       4. محاكي تفاعلي حي لصندوق الخروجات الذكي (Interactive Mini-Simulator)
+       ===================================================================== -->
+  <section id="simulator" class="py-16 bg-slate-100 border-y border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amberBrand/20 text-amberBrand-hover text-xs font-extrabold mb-2">
+          <i data-lucide="wand-2" class="w-3.5 h-3.5"></i>
+          <span>جرّبها بنفسك دلوقتي</span>
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-900">محاكي «صندوق الخروجات العشوائي الذكي»</h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-2">
+          حدد ميزانيتك وشوف إزاي التطبيق بيوزّعها على أماكن حقيقية في أسيوط مع حساب المواصلات والخصومات.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-6 items-start">
+        <!-- Controls Card -->
+        <div class="lg:col-span-5 bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-5">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <label for="simBudgetInput" class="text-sm font-extrabold text-slate-800">حدد ميزانيتك (جنيه مصري)</label>
+              <span class="text-xs font-bold text-slate-400">من 50 ج بدون سقف</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <input id="simBudgetInput" type="number" min="50" step="25" value="500" oninput="syncBudget(this.value)" class="w-full px-4 py-3 rounded-2xl border-2 border-navy/20 focus:border-navy outline-none font-black text-xl text-navy tabular-nums text-center" />
+              <span class="font-extrabold text-slate-600 text-sm shrink-0">ج.م</span>
+            </div>
+            <input id="simBudgetSlider" type="range" min="50" max="3000" step="25" value="500" oninput="syncBudget(this.value)" class="w-full mt-3 accent-amberBrand cursor-pointer" />
+            <div class="grid grid-cols-4 gap-2 mt-3">
+              <button type="button" onclick="syncBudget(200); runSimulator()" class="py-1.5 rounded-xl bg-slate-100 hover:bg-navy hover:text-white text-xs font-extrabold text-slate-700 tabular-nums transition">200 ج</button>
+              <button type="button" onclick="syncBudget(500); runSimulator()" class="py-1.5 rounded-xl bg-slate-100 hover:bg-navy hover:text-white text-xs font-extrabold text-slate-700 tabular-nums transition">500 ج</button>
+              <button type="button" onclick="syncBudget(1500); runSimulator()" class="py-1.5 rounded-xl bg-slate-100 hover:bg-navy hover:text-white text-xs font-extrabold text-slate-700 tabular-nums transition">1500 ج</button>
+              <button type="button" onclick="syncBudget(2500); runSimulator()" class="py-1.5 rounded-xl bg-slate-100 hover:bg-navy hover:text-white text-xs font-extrabold text-slate-700 tabular-nums transition">2500 ج</button>
+            </div>
+          </div>
+
+          <!-- Transport Toggle -->
+          <div class="flex items-center justify-between p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <div>
+              <div class="text-sm font-extrabold text-slate-800">احسب 15% من الميزانية للمواصلات</div>
+              <div id="simTransportHint" class="text-xs text-slate-500 mt-0.5 tabular-nums">مخصص المواصلات: 75 ج · الخطة تغطي 70%–85%</div>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input id="simTransportToggle" type="checkbox" checked onchange="updateTransportHint(); runSimulator()" class="sr-only peer" />
+              <div class="w-12 h-7 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:-translate-x-5 after:content-[''] after:absolute after:top-1 after:right-1 after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emeraldBrand"></div>
+            </label>
+          </div>
+
+          <button type="button" onclick="runSimulator()" class="w-full py-3.5 px-5 rounded-2xl bg-amberBrand hover:bg-amberBrand-hover text-navy-dark font-black text-base shadow-md transition flex items-center justify-center gap-2">
+            <i data-lucide="refresh-cw" class="w-5 h-5"></i>
+            <span>ولّد خطة خروجة جديدة</span>
+          </button>
+        </div>
+
+        <!-- Output Card -->
+        <div class="lg:col-span-7 bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div class="flex items-center gap-2">
+              <span class="w-8 h-8 rounded-xl bg-amberBrand/15 text-amberBrand-hover flex items-center justify-center">
+                <i data-lucide="compass" class="w-5 h-5"></i>
+              </span>
+              <h3 class="font-extrabold text-base sm:text-lg text-slate-900">خطة المحطات المقترحة</h3>
+            </div>
+            <span id="simSummaryBadge" class="px-3 py-1 rounded-full bg-navy/10 text-navy text-xs font-extrabold tabular-nums">
+              الإجمالي: 420 من 500 ج
+            </span>
+          </div>
+
+          <!-- Visual Budget Bar -->
+          <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden flex mb-2" id="simBudgetBar"></div>
+          <div class="flex flex-wrap gap-3 text-xs font-bold text-slate-600 mb-5 tabular-nums" id="simLegend"></div>
+
+          <!-- Stops List -->
+          <div id="simStopsContainer" class="space-y-3"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       5. استعراض شاشات التجار ومقدمي الخدمات (Merchant & Provider Showcase)
+       ===================================================================== -->
+  <section id="merchants" class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-12 gap-10 items-center">
+      <!-- Text & Interactive Tabs -->
+      <div class="lg:col-span-5 space-y-5">
+        <span class="inline-block px-3 py-1 rounded-full bg-emeraldBrand/15 text-emeraldBrand text-xs font-extrabold">بوابة التجار ومقدمي الخدمات</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 leading-snug">
+          أدِر نشاطك في أسيوط بالأرقام، مش بالتخمين
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+          صممنا لوحة تحكم عملية تفصل بين إدارة <strong>المنيو ومتوسطات الأسعار</strong> لبائعي المنتجات، وإدارة <strong>المواعيد وطلبات الحجز</strong> لمقدمي الخدمات والعيادات، مع إحصائيات حقيقية تقارن أداءك بالسوق المحلي.
+        </p>
+
+        <div class="space-y-2.5 pt-2">
+          <button onclick="setMerchantScreen('restaurant')" id="mTab-restaurant" class="m-tab w-full text-right p-4 rounded-2xl border-2 border-navy bg-navy/5 transition flex items-start gap-3">
+            <i data-lucide="utensils" class="w-5 h-5 text-navy shrink-0 mt-0.5"></i>
+            <div>
+              <div class="font-extrabold text-sm text-navy">لوحة بائع منتج (مطاعم، كافيهات، بقالة)</div>
+              <div class="text-xs text-slate-600 mt-0.5">تعديل متوسطات الأقسام المرتبطة بالصندوق الذكي + إدارة المنيو الكامل والعروض.</div>
+            </div>
+          </button>
+
+          <button onclick="setMerchantScreen('clinic')" id="mTab-clinic" class="m-tab w-full text-right p-4 rounded-2xl border border-slate-200 bg-white hover:border-slate-300 transition flex items-start gap-3">
+            <i data-lucide="stethoscope" class="w-5 h-5 text-emeraldBrand shrink-0 mt-0.5"></i>
+            <div>
+              <div class="font-extrabold text-sm text-slate-900">لوحة مقدم خدمة (عيادات، مراكز صيانة)</div>
+              <div class="text-xs text-slate-600 mt-0.5">مفتاح تفعيل الحجز (ON/OFF) وصندوق طلبات المواعيد مع حماية بيانات العميل.</div>
+            </div>
+          </button>
+
+          <button onclick="setMerchantScreen('analytics')" id="mTab-analytics" class="m-tab w-full text-right p-4 rounded-2xl border border-slate-200 bg-white hover:border-slate-300 transition flex items-start gap-3">
+            <i data-lucide="trending-up" class="w-5 h-5 text-amberBrand-hover shrink-0 mt-0.5"></i>
+            <div>
+              <div class="font-extrabold text-sm text-slate-900">التحليلات ومقارنة متوسط الفئة</div>
+              <div class="text-xs text-slate-600 mt-0.5">رسم بياني للزيارات اليومية يوضح ترتيبك وسط منافسيك في أسيوط ونسبة تفوقك.</div>
+            </div>
+          </button>
+
+          <button onclick="setMerchantScreen('sentiment')" id="mTab-sentiment" class="m-tab w-full text-right p-4 rounded-2xl border border-slate-200 bg-white hover:border-slate-300 transition flex items-start gap-3">
+            <i data-lucide="messages-square" class="w-5 h-5 text-orangeBrand flex-shrink-0 mt-0.5"></i>
+            <div>
+              <div class="font-extrabold text-sm text-slate-900">تصنيف آراء ومقترحات العملاء</div>
+              <div class="text-xs text-slate-600 mt-0.5">فرز تلقائي للتعليقات (إيجابي / سلبي / مقترح) لتطوير الخدمة باستمرار.</div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Screen Display -->
+      <div class="lg:col-span-7 flex flex-col items-center">
+        <div class="w-full bg-white p-3 sm:p-4 rounded-3xl border border-slate-200 shadow-lg">
+          <div class="bg-slate-50 rounded-2xl overflow-hidden flex items-center justify-center border border-slate-100">
+            <img id="merchantScreenImg" src="assets/merchant_restaurant.png" alt="لوحة التاجر في أخوك الدليل" class="max-h-[460px] w-auto object-contain cursor-zoom-in transition duration-300" onclick="openLightbox(this.src, document.getElementById('merchantScreenCaption').innerText)" />
+          </div>
+          <div class="flex items-center justify-between gap-2 mt-3 px-1">
+            <p id="merchantScreenCaption" class="text-xs sm:text-sm font-bold text-slate-700">
+              لوحة التاجر: فصل ذكي بين متوسطات أسعار الأقسام والمنيو الكامل المعروض للزوار
+            </p>
+            <button onclick="openLightbox(document.getElementById('merchantScreenImg').src, document.getElementById('merchantScreenCaption').innerText)" class="shrink-0 inline-flex items-center gap-1 text-xs font-extrabold text-navy hover:underline">
+              <i data-lucide="zoom-in" class="w-4 h-4"></i>
+              <span>تكبير</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       6. باقات التجار وعرض رواد البداية (Pricing & Founding Partners)
+       ===================================================================== -->
+  <section id="pricing" class="py-16 lg:py-24 bg-navy-dark text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emeraldBrand/25 border border-emeraldBrand/40 text-emerald-300 text-xs sm:text-sm font-extrabold mb-3">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+          <span>خصم 100% — مجاني بالكامل لرواد البداية في أسيوط</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black">باقات شفافة تنمو مع نجاح نشاطك</h2>
+        <p class="text-slate-300 text-sm sm:text-base mt-3 leading-relaxed">
+          الباقات الشهرية التالية <strong>معفاة من الرسوم بنسبة 100%</strong> للشركاء الأوائل في أسيوط وأسيوط الجديدة، ولا يبدأ تفعيل الاشتراك المدفوع إلا بعد الوصول إلى <strong>2,500 مستخدم نشط</strong> على المنصة.
+        </p>
+      </div>
+
+      <!-- 3 Packages Grid -->
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Package 1 -->
+        <div class="bg-white/5 border border-white/15 rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full bg-emeraldBrand text-white text-xs font-extrabold">خصم 100% للرواد</span>
+              <i data-lucide="pie-chart" class="w-6 h-6 text-amberBrand"></i>
+            </div>
+            <h3 class="text-xl font-black mb-1">باقة التحليلات</h3>
+            <p class="text-xs text-slate-300 mb-5">لأصحاب الأنشطة الراغبين في فهم سلوك الزوار ومقارنة الأداء</p>
+            <div class="mb-6 pb-5 border-b border-white/10">
+              <span class="text-3xl font-black text-white tabular-nums">1,000</span>
+              <span class="text-sm text-slate-300 font-bold"> جنيه / شهر عند التفعيل</span>
+              <div class="text-xs text-emerald-400 font-bold mt-1">0 جنيه حالياً لرواد البداية</div>
+            </div>
+            <ul class="space-y-3 text-sm text-slate-200 mb-6">
+              <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-1"></i><span>قراءة مؤشرات المشاهدات والزيارات الأسبوعية</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-1"></i><span>مقارنة الأداء والأسعار مع متوسط الفئة في أسيوط</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-1"></i><span>تصنيف آراء العملاء (إيجابي / سلبي / مقترح)</span></li>
+            </ul>
+          </div>
+          <a href="#register" onclick="switchRegisterTab('merchant')" class="w-full py-3 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-extrabold text-sm text-center transition">احجز مكانك كرائد بداية</a>
+        </div>
+
+        <!-- Package 2 -->
+        <div class="bg-white/10 border-2 border-amberBrand rounded-3xl p-6 flex flex-col justify-between relative shadow-xl">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full bg-emeraldBrand text-white text-xs font-extrabold">خصم 100% للرواد</span>
+              <span class="px-3 py-1 rounded-full bg-amberBrand text-navy-dark text-xs font-black">الأكثر طلباً</span>
+            </div>
+            <h3 class="text-xl font-black mb-1">باقة تصدر قوائم البحث</h3>
+            <p class="text-xs text-slate-300 mb-5">للظهور أولاً أمام العملاء الباحثين في قطاعك</p>
+            <div class="mb-6 pb-5 border-b border-white/15">
+              <span class="text-3xl font-black text-amberBrand tabular-nums">1,400</span>
+              <span class="text-sm text-slate-300 font-bold"> جنيه / شهر عند التفعيل</span>
+              <div class="text-xs text-emerald-400 font-bold mt-1">0 جنيه حالياً لرواد البداية</div>
+            </div>
+            <ul class="space-y-3 text-sm text-slate-100 mb-6">
+              <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-amberBrand shrink-0 mt-1"></i><span>جميع مميزات باقة التحليلات كاملة</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-amberBrand shrink-0 mt-1"></i><span>ظهور متقدم في أعلى نتائج البحث وداخل القسم</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-amberBrand shrink-0 mt-1"></i><span>إبراز شارة العروض والخصومات للزوار</span></li>
+            </ul>
+          </div>
+          <a href="#register" onclick="switchRegisterTab('merchant')" class="w-full py-3.5 rounded-2xl bg-amberBrand hover:bg-amberBrand-hover text-navy-dark font-black text-sm text-center transition">انضم الآن مجاناً</a>
+        </div>
+
+        <!-- Package 3 -->
+        <div class="bg-white/5 border border-white/15 rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full bg-emeraldBrand text-white text-xs font-extrabold">خصم 100% للرواد</span>
+              <i data-lucide="sparkles" class="w-6 h-6 text-amberBrand"></i>
+            </div>
+            <h3 class="text-xl font-black mb-1">باقة الصندوق العشوائي</h3>
+            <p class="text-xs text-slate-300 mb-5">للمطاعم والكافيهات والأماكن الترفيهية لزيادة الزيارات الفعلية</p>
+            <div class="mb-6 pb-5 border-b border-white/10">
+              <span class="text-3xl font-black text-white tabular-nums">1,800</span>
+              <span class="text-sm text-slate-300 font-bold"> جنيه / شهر عند التفعيل</span>
+              <div class="text-xs text-emerald-400 font-bold mt-1">0 جنيه حالياً لرواد البداية</div>
+            </div>
+            <ul class="space-y-3 text-sm text-slate-200 mb-6">
+              <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-1"></i><span>جميع مميزات التحليلات وتصدر البحث</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-1"></i><span>وزن ونسبة ترشيح أعلى داخل صندوق الخروجات الذكي</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-1"></i><span>جذب مجموعات وشباب يبحثون عن خروجة جاهزة بالميزانية</span></li>
+            </ul>
+          </div>
+          <a href="#register" onclick="switchRegisterTab('merchant')" class="w-full py-3 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-extrabold text-sm text-center transition">احجز مكانك كرائد بداية</a>
+        </div>
+      </div>
+
+      <!-- Bottom Revenue Notes -->
+      <div class="grid md:grid-cols-2 gap-4 mt-8">
+        <div class="p-4 rounded-2xl bg-amberBrand/15 border border-amberBrand/30 flex items-center gap-3">
+          <i data-lucide="megaphone" class="w-6 h-6 text-amberBrand shrink-0"></i>
+          <p class="text-xs sm:text-sm text-amber-100 font-bold">
+            <strong>الإعلانات المستقلة:</strong> البنرات والحملات الترويجية الخاصة تُعد خدمة منفصلة تماماً عن الباقات الشهرية حسب رغبة التاجر.
+          </p>
+        </div>
+        <div class="p-4 rounded-2xl bg-emeraldBrand/15 border border-emeraldBrand/30 flex items-center gap-3">
+          <i data-lucide="badge-percent" class="w-6 h-6 text-emerald-400 shrink-0"></i>
+          <p class="text-xs sm:text-sm text-emerald-100 font-bold">
+            <strong>عمولة الحجوزات المؤكدة (1% فقط):</strong> نسبة رمزية وميسّرة تُحتسب فقط على الحجوزات الفعلية المؤكدة لتشجيع العيادات ومقدمي الخدمات على الانضمام السريع.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       7. نموذج التسجيل المزدوج المربوط بـ Google Sheets (Lead Form)
+       ===================================================================== -->
+  <section id="register" class="py-16 lg:py-24 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="bg-white rounded-[2rem] border border-slate-200 shadow-xl overflow-hidden">
+      <!-- Top Header -->
+      <div class="bg-gradient-to-l from-navy to-navy-dark text-white p-6 sm:p-8 text-center">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-amberBrand text-xs font-extrabold mb-2">
+          <i data-lucide="table" class="w-3.5 h-3.5"></i>
+          <span>مربوط مباشرة مع سجل Google Sheets</span>
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-black">سجّل بياناتك وكن جزءاً من انطلاقة أسيوط</h2>
+        <p class="text-slate-300 text-xs sm:text-sm mt-2">
+          سواء كنت مستخدماً مستني الإطلاق أو صاحب نشاط حابب ينضم لأول 10 شركاء في أسيوط وأسيوط الجديدة
+        </p>
+
+        <!-- Form Tabs -->
+        <div class="inline-flex p-1.5 bg-white/10 rounded-2xl mt-6 border border-white/15">
+          <button type="button" onclick="switchRegisterTab('individual')" id="regTab-individual" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black bg-amberBrand text-navy-dark transition flex items-center gap-2">
+            <i data-lucide="user-plus" class="w-4 h-4"></i>
+            <span>تسجيل الأفراد</span>
+          </button>
+          <button type="button" onclick="switchRegisterTab('merchant')" id="regTab-merchant" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white hover:bg-white/10 transition flex items-center gap-2">
+            <i data-lucide="store" class="w-4 h-4"></i>
+            <span>تسجيل تاجر / مقدم خدمة</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Form Body -->
+      <div class="p-6 sm:p-8">
+        <!-- Individual Form -->
+        <form id="individualForm" onsubmit="submitToGoogleSheet(event, 'individual')" class="space-y-4">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-extrabold text-slate-700 mb-1.5">الاسم بالكامل *</label>
+              <input type="text" name="name" required placeholder="مثال: علي محمد" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-navy outline-none text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold text-slate-700 mb-1.5">رقم الواتساب *</label>
+              <input type="tel" name="phone" required pattern="[0-9+]{8,15}" placeholder="01012345678" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-navy outline-none text-sm tabular-nums text-left" dir="ltr" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-extrabold text-slate-700 mb-1.5">المنطقة في أسيوط *</label>
+              <select name="area" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-navy outline-none text-sm bg-white">
+                <option value="مدينة أسيوط (شرق / غرب / الحمراء / الفريال)">مدينة أسيوط (شرق / غرب / الحمراء / الفريال)</option>
+                <option value="مدينة أسيوط الجديدة">مدينة أسيوط الجديدة</option>
+                <option value="جامعة أسيوط / الجامعة الأهلية">جامعة أسيوط / الجامعة الأهلية</option>
+                <option value="مراكز محافظة أسيوط">مراكز محافظة أسيوط</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold text-slate-700 mb-1.5">أكتر ميزة متحمس تجربها؟</label>
+              <select name="interest" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-navy outline-none text-sm bg-white">
+                <option value="صندوق الخروجات العشوائي بالميزانية">صندوق الخروجات العشوائي بالميزانية</option>
+                <option value="الخصومات والعروض ومنيوهات المطاعم">الخصومات والعروض ومنيوهات المطاعم</option>
+                <option value="حجز العيادات والخدمات الطبية">حجز العيادات والخدمات الطبية</option>
+                <option value="دليل الصيانة والخدمات اليومية والمكتبات">دليل الصيانة والخدمات اليومية والمكتبات</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" id="indSubmitBtn" class="w-full py-4 rounded-2xl bg-navy hover:bg-navy-hover text-white font-black text-base shadow-md transition flex items-center justify-center gap-2">
+            <i data-lucide="send" class="w-5 h-5"></i>
+            <span>سجّلني ليصلني تنبيه الإطلاق</span>
+          </button>
+        </form>
+
+        <!-- Merchant / Service Provider Form -->
+        <form id="merchantForm" onsubmit="submitToGoogleSheet(event, 'merchant')" class="hidden space-y-4">
+          <!-- Track Selection -->
+          <div>
+            <label class="block text-xs font-extrabold text-slate-700 mb-2">النمط الأساسي للنشاط *</label>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="cursor-pointer">
+                <input type="radio" name="track" value="بائع منتج" checked onchange="updateMerchantCategories()" class="peer sr-only" />
+                <div class="p-3.5 rounded-2xl border-2 border-slate-200 peer-checked:border-navy peer-checked:bg-navy/5 transition text-center">
+                  <div class="font-black text-sm text-navy">بائع منتج</div>
+                  <div class="text-[11px] text-slate-500 mt-0.5">مطاعم، كافيهات، بقالة، مكتبات، ترفيه</div>
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="track" value="مقدم خدمة" onchange="updateMerchantCategories()" class="peer sr-only" />
+                <div class="p-3.5 rounded-2xl border-2 border-slate-200 peer-checked:border-emeraldBrand peer-checked:bg-emeraldBrand/5 transition text-center">
+                  <div class="font-black text-sm text-emeraldBrand">مقدم خدمة</div>
+                  <div class="text-[11px] text-slate-500 mt-0.5">عيادات، مراكز طبية، صيانة وخدمات</div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-extrabold text-slate-700 mb-1.5">اسم المتجر / النشاط التجاري *</label>
+              <input type="text" name="businessName" required placeholder="مثال: مشويات أهل الصعيد / عيادة د. أحمد" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-navy outline-none text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold text-slate-700 mb-1.5">رقم التواصل (واتساب / هاتف) *</label>
+              <input type="tel" name="phone" required pattern="[0-9+]{8,15}" placeholder="01012345678" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-navy outline-none text-sm tabular-nums text-left" dir="ltr" />
+            </div>
+          </div>
+
+          <!-- Clean Dropdown matching the latest PRD modification -->
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label id="categorySelectLabel" class="block text-xs font-extrabold text-slate-700 mb-1.5">نوع النشاط *</label>
+              <select id="merchantCategorySelect" name="category" onchange="toggleCustomCategoryInput()" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-navy outline-none text-sm bg-white"></select>
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold text-slate-700 mb-1.5">الموقع / المنطقة *</label>
+              <select name="area" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-navy outline-none text-sm bg-white">
+                <option value="أسيوط — حي شرق / شارع الجمهورية / النميس">أسيوط — حي شرق / شارع الجمهورية / النميس</option>
+                <option value="أسيوط — حي غرب / المحطة / فريال">أسيوط — حي غرب / المحطة / فريال</option>
+                <option value="مدينة أسيوط الجديدة">مدينة أسيوط الجديدة</option>
+                <option value="منطقة الجامعات والمكتبات">منطقة الجامعات والمكتبات</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Custom New Category Input (Hidden until "أخرى / إضافة قسم جديد" is chosen) -->
+          <div id="customCategoryBox" class="hidden p-4 rounded-2xl bg-amberBrand/10 border border-amberBrand/40">
+            <label class="block text-xs font-extrabold text-navy mb-1.5">اكتب اسم القسم / النشاط الجديد (يُراجع من الإدارة ليظهر كمربع مستقل) *</label>
+            <input type="text" id="customCategoryInput" name="customCategory" placeholder="مثال: ملابس كاجوال، إلكترونيات وهواتف، جيم ولياقة..." class="w-full px-4 py-2.5 rounded-xl border border-amberBrand focus:border-navy outline-none text-sm bg-white" />
+          </div>
+
+          <button type="submit" id="merSubmitBtn" class="w-full py-4 rounded-2xl bg-emeraldBrand hover:bg-emeraldBrand-hover text-white font-black text-base shadow-md transition flex items-center justify-center gap-2">
+            <i data-lucide="rocket" class="w-5 h-5"></i>
+            <span>انضم مجاناً لرواد البداية في أسيوط</span>
+          </button>
+        </form>
+
+        <!-- Feedback Banner -->
+        <div id="formFeedback" class="hidden mt-5 p-4 rounded-2xl text-sm font-bold text-center"></div>
+
+        <!-- Helper Footer inside Card -->
+        <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+          <span>بياناتك محمية وتُستخدم فقط للتواصل بخصوص الإطلاق وتفعيل الحساب.</span>
+          <button type="button" onclick="openLeadsModal()" class="font-extrabold text-navy hover:underline inline-flex items-center gap-1">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>عرض وتصدير سجل المسجلين (CSV)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       8. الأسئلة الشائعة (FAQ Accordion)
+       ===================================================================== -->
+  <section id="faq" class="py-16 bg-slate-100 border-t border-slate-200">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-900">الأسئلة الشائعة</h2>
+        <p class="text-slate-600 text-sm mt-2">إجابات سريعة على أكثر الأسئلة اللي بتوصلنا من شباب وأصحاب مشاريع أسيوط</p>
+      </div>
+
+      <div class="space-y-3" id="faqContainer">
+        <!-- FAQ 1 -->
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+          <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 text-right font-extrabold text-sm sm:text-base text-slate-900 flex items-center justify-between gap-3">
+            <span>هل التطبيق مجاني للأفراد والمستخدمين؟</span>
+            <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform"></i>
+          </button>
+          <div class="hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+            نعم، استخدام «أخوك الدليل» مجاني بالكامل للأفراد لتصفح الأماكن، معرفة الأسعار والمنيوهات، الاستفادة من الخصومات، وحجز المواعيد واستخدام صندوق الخروجات الذكي.
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+          <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 text-right font-extrabold text-sm sm:text-base text-slate-900 flex items-center justify-between gap-3">
+            <span>فين متاح «أخوك الدليل» حالياً؟</span>
+            <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform"></i>
+          </button>
+          <div class="hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+            نبدأ الإطلاق الفعلي في <strong>مدينة أسيوط ومدينة أسيوط الجديدة</strong> خلال خطة تنفيذ تمتد من 3 إلى 6 شهور، وبعد استقرار التشغيل سنبدأ التوسع تدريجياً لباقي مراكز ومحافظات الجمهورية.
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+          <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 text-right font-extrabold text-sm sm:text-base text-slate-900 flex items-center justify-between gap-3">
+            <span>عندي نشاط مش موجود ضمن الـ 8 أقسام الأساسية.. أقدر أضيفه؟</span>
+            <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform"></i>
+          </button>
+          <div class="hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+            بالتأكيد! أثناء تسجيل حسابك التجاري هتلاقي في قائمة «نوع النشاط» خيار <strong>«خدمات / أنشطة أخرى (إضافة قسم جديد)»</strong>؛ بتكتب اسم تخصصك، وبعد مراجعة الإدارة لمنع التكرار بيتم اعتماده ويظهر كمربع مستقل في الشاشة الرئيسية.
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+          <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 text-right font-extrabold text-sm sm:text-base text-slate-900 flex items-center justify-between gap-3">
+            <span>إمتى بتبدأ رسوم باقات التجار ومقدمي الخدمات؟</span>
+            <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform"></i>
+          </button>
+          <div class="hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+            كافة باقات التجار (1,000 / 1,400 / 1,800 جنيه) عليها <strong>خصم 100% (مجاناً تماماً)</strong> لرواد البداية في أسيوط وأسيوط الجديدة، ولا يبدأ تفعيل الاشتراك المدفوع إلا بعد وصول التطبيق إلى <strong>2,500 مستخدم نشط</strong>، مع تطبيق عمولة 1% فقط على الحجوزات المؤكدة.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       9. التذييل وفريق العمل (Footer)
+       ===================================================================== -->
+  <footer class="bg-navy-dark text-slate-300 pt-12 pb-8 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-3 gap-8 pb-8 border-b border-white/10">
+        <!-- About -->
+        <div class="space-y-3">
+          <div class="flex items-center gap-3">
+            <img src="assets/logo.png" alt="شعار أخوك الدليل" class="w-10 h-10 rounded-xl bg-white p-0.5" />
+            <span class="font-black text-lg text-white">أخوك الدليل</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            منصة وتطبيق محلي ذكي يجمع بين الدليل الموثوق للأماكن والخدمات، تخطيط الخروجات بالميزانية، ولوحة تحليلات متكاملة للتجار ومقدمي الخدمات.
+          </p>
+        </div>
+
+        <!-- Team & Academic Affiliation -->
+        <div class="space-y-2">
+          <h4 class="font-extrabold text-white text-sm">فريق التطوير والتنفيذ</h4>
+          <p class="text-xs sm:text-sm text-slate-300 font-bold">فريق طلابي من جامعة أسيوط الأهلية</p>
+          <ul class="text-xs text-slate-400 space-y-1">
+            <li>• التطوير التقني وبناء المنصة</li>
+            <li>• تحليل البيانات وتسعير الباقات</li>
+            <li>• التسويق والنزول الميداني للشركاء</li>
+          </ul>
+        </div>
+
+        <!-- Contact & Social Media -->
+        <div class="space-y-3">
+          <h4 class="font-extrabold text-white text-sm">تواصل معنا وتابعنا</h4>
+          <div class="flex flex-col gap-2.5 text-xs sm:text-sm">
+            <a id="footerWhatsappLink" href="https://wa.me/201027382009" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-emerald-400 hover:underline font-bold">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              <span>واتساب الإدارة: <span id="footerWhatsappText" class="tabular-nums" dir="ltr">01027382009</span></span>
+            </a>
+            <a id="footerEmailLink" href="mailto:Akhoukeldaleel26@gmail.com" class="inline-flex items-center gap-2 text-slate-300 hover:text-white">
+              <i data-lucide="mail" class="w-4 h-4 text-amberBrand"></i>
+              <span id="footerEmailText">Akhoukeldaleel26@gmail.com</span>
+            </a>
+          </div>
+          <!-- Social Buttons -->
+          <div class="flex flex-wrap items-center gap-2.5 pt-1">
+            <a id="footerFacebookLink" href="https://www.facebook.com/share/1JeyBwJ2S2/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-[#1877F2] text-white text-xs font-extrabold transition">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+              <span>فيسبوك</span>
+            </a>
+            <a id="footerTiktokLink" href="https://www.tiktok.com/@akhoukeldaleel26?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-black text-white text-xs font-extrabold transition">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+              <span>تيك توك (@akhoukeldaleel26)</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+        <span>© 2026 مشروع «أخوك الدليل» — أسيوط وأسيوط الجديدة. جميع الحقوق محفوظة.</span>
+        <span>نسخة الإطلاق الأولية (MVP)</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       Lightbox Modal لتكبير الصور
+       ===================================================================== -->
+  <div id="lightboxModal" onclick="closeLightbox()" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="bg-white rounded-3xl max-w-2xl w-full p-3 sm:p-4 shadow-2xl relative">
+      <button onclick="closeLightbox()" class="absolute top-3 left-3 w-9 h-9 rounded-full bg-slate-900/80 text-white flex items-center justify-center hover:bg-slate-900">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <img id="lightboxImg" src="" alt="معاينة مكبرة" class="w-full max-h-[78vh] object-contain rounded-2xl bg-slate-50" />
+      <p id="lightboxCaption" class="text-center text-xs sm:text-sm font-bold text-slate-700 mt-3"></p>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       Leads Preview & CSV Export Modal (للمعاينة والتصدير الفوري)
+       ===================================================================== -->
+  <div id="leadsModal" onclick="closeLeadsModal()" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="bg-white rounded-3xl max-w-3xl w-full p-6 shadow-2xl max-h-[85vh] flex flex-col">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-200">
+        <div>
+          <h3 class="font-black text-lg text-navy">سجل التسجيلات التجريبي (نسخة المتصفح)</h3>
+          <p class="text-xs text-slate-500">يُحفظ هنا تلقائياً بجانب الإرسال إلى Google Sheets ويمكنك تصديره كملف CSV</p>
+        </div>
+        <button onclick="closeLeadsModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div id="leadsListContainer" class="my-4 overflow-y-auto flex-1 space-y-2 text-xs"></div>
+
+      <div class="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+        <button type="button" onclick="clearLocalLeads()" class="px-3 py-2 rounded-xl text-xs font-bold text-red-600 hover:bg-red-50">مسح السجل المحلي</button>
+        <button type="button" onclick="exportLeadsCSV()" class="px-4 py-2.5 rounded-xl bg-emeraldBrand hover:bg-emeraldBrand-hover text-white font-extrabold text-xs inline-flex items-center gap-1.5">
+          <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+          <span>تحميل ملف Excel / CSV</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       JavaScript Logic
+       ===================================================================== -->
+  <script>
+    // Initialize Lucide icons & CONFIG links
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+
+      if (CONFIG.PROTOTYPE_URL && CONFIG.PROTOTYPE_URL.trim() !== "") {
+        document.getElementById('prototypeBanner').classList.remove('hidden');
+        document.getElementById('prototypeLink').href = CONFIG.PROTOTYPE_URL;
+      }
+
+      document.getElementById('footerWhatsappLink').href = `https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent('السلام عليكم، بخصوص مشروع أخوك الدليل في أسيوط')}`;
+      if (document.getElementById('footerWhatsappText')) {
+        document.getElementById('footerWhatsappText').innerText = CONFIG.WHATSAPP_DISPLAY || CONFIG.WHATSAPP_NUMBER;
+      }
+      document.getElementById('footerEmailLink').href = `mailto:${CONFIG.CONTACT_EMAIL}`;
+      document.getElementById('footerEmailText').innerText = CONFIG.CONTACT_EMAIL;
+      if (document.getElementById('footerFacebookLink') && CONFIG.FACEBOOK_URL) {
+        document.getElementById('footerFacebookLink').href = CONFIG.FACEBOOK_URL;
+      }
+      if (document.getElementById('footerTiktokLink') && CONFIG.TIKTOK_URL) {
+        document.getElementById('footerTiktokLink').href = CONFIG.TIKTOK_URL;
+      }
+
+      updateMerchantCategories();
+      runSimulator();
+      updateLeadBadge();
+    });
+
+    // 1. Hero Phone Screen Switcher
+    const heroScreens = {
+      home: {
+        src: 'assets/home.png',
+        caption: 'الشاشة الرئيسية: 8 قطاعات منظمة وشريط بحث فوري في أسيوط وأسيوط الجديدة'
+      },
+      outing: {
+        src: 'assets/outing.png',
+        caption: 'الصندوق العشوائي الذكي: خطة خروجة كاملة بالميزانية الفعلية وحساب المواصلات'
+      },
+      discounts: {
+        src: 'assets/discounts.png',
+        caption: 'الخصومات والعروض: تجميع لكل العروض الحصرية في أسيوط مع فلاتر حسب القطاع'
+      },
+      restaurant: {
+        src: 'assets/place_restaurant.png',
+        caption: 'صفحة مطعم: متوسطات الأقسام، المنيو الكامل، وألقاب الزوار الواقعية'
+      },
+      clinic: {
+        src: 'assets/place_clinic.png',
+        caption: 'صفحة عيادة: سعر الكشف واضح وزر حجز مباشر داخل التطبيق (ON)'
+      }
+    };
+
+    function setHeroScreen(key) {
+      const data = heroScreens[key];
+      if (!data) return;
+      document.getElementById('heroScreenImg').src = data.src;
+      document.getElementById('heroScreenCaption').innerText = data.caption;
+
+      document.querySelectorAll('.hero-tab').forEach(btn => {
+        btn.classList.remove('bg-amberBrand', 'text-navy-dark', 'font-extrabold');
+        btn.classList.add('text-white', 'font-bold');
+      });
+      const active = document.getElementById(`heroTab-${key}`);
+      active.classList.remove('text-white', 'font-bold');
+      active.classList.add('bg-amberBrand', 'text-navy-dark', 'font-extrabold');
+    }
+
+    // 2. Audience Switcher (Users vs Merchants)
+    function switchAudience(type) {
+      const isUsers = type === 'users';
+      document.getElementById('audContent-users').classList.toggle('hidden', !isUsers);
+      document.getElementById('audContent-merchants').classList.toggle('hidden', isUsers);
+
+      const uBtn = document.getElementById('audBtn-users');
+      const mBtn = document.getElementById('audBtn-merchants');
+      if (isUsers) {
+        uBtn.className = 'px-5 py-2.5 rounded-xl text-sm font-extrabold bg-navy text-white shadow-sm transition flex items-center gap-2';
+        mBtn.className = 'px-5 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:text-navy transition flex items-center gap-2';
+      } else {
+        mBtn.className = 'px-5 py-2.5 rounded-xl text-sm font-extrabold bg-emeraldBrand text-white shadow-sm transition flex items-center gap-2';
+        uBtn.className = 'px-5 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:text-navy transition flex items-center gap-2';
+      }
+    }
+
+    // 3. Smart Outing Box Mini-Simulator
+    const sampleVenues = [
+      { name: 'كشري وحلواني السلطان', category: 'مطعم شعبي وحلويات', item: 'طاجن + حلو', price: 85, tier: 'low', discount: 15, tag: 'على قد الإيد' },
+      { name: 'كافيه المندرة الطلابي', category: 'كافيه ومشروبات', item: 'مشروب ساخن + وافل', price: 70, tier: 'low', discount: 10, tag: 'مناسب للمذاكرة' },
+      { name: 'توسكانا إيطاليان بيسترو', category: 'مطبخ إيطالي وباستا', item: 'بيتزا نابولي وباستا', price: 240, tier: 'mid', discount: 0, tag: 'قعدة شلة رايقة' },
+      { name: 'نادي أسيوط الرياضي والاجتماعي', category: 'نوادي وأنشطة رياضية', item: 'حجز ملعب بادل (ساعة)', price: 320, tier: 'mid', discount: 0, tag: 'أكله يشرّف' },
+      { name: 'مشويات ومطعم أهل الصعيد', category: 'مشويات وأكلات شرقية', item: 'صينية مشويات عائلية', price: 580, tier: 'high', discount: 15, tag: 'أكله يشرّف' },
+      { name: 'مركب ومطعم دهب النيل', category: 'مطعم راقي ومأكولات بحرية', item: 'أطباق رئيسية وستيك', price: 460, tier: 'high', discount: 10, tag: 'قعدة شلة رايقة' }
+    ];
+
+    let simSeed = 0;
+
+    function syncBudget(val) {
+      const num = Math.max(50, parseInt(val || 50, 10));
+      document.getElementById('simBudgetInput').value = num;
+      document.getElementById('simBudgetSlider').value = Math.min(3000, num);
+      updateTransportHint();
+    }
+
+    function updateTransportHint() {
+      const budget = Math.max(50, parseInt(document.getElementById('simBudgetInput').value || 500, 10));
+      const useTransport = document.getElementById('simTransportToggle').checked;
+      const transportCost = useTransport ? Math.round(budget * 0.15) : 0;
+      const hint = useTransport
+        ? `مخصص المواصلات: ${transportCost} ج · الخطة تغطي 70%–85%`
+        : `مخصص المواصلات: 0 ج · الخطة تغطي 90%–100%`;
+      document.getElementById('simTransportHint').innerText = hint;
+    }
+
+    function runSimulator() {
+      simSeed++;
+      const budget = Math.max(50, parseInt(document.getElementById('simBudgetInput').value || 500, 10));
+      const useTransport = document.getElementById('simTransportToggle').checked;
+      const transportCost = useTransport ? Math.round(budget * 0.15) : 0;
+      const available = budget - transportCost;
+
+      // Filter & rotate venues deterministically with simSeed
+      let pool = [...sampleVenues];
+      if (budget < 250) {
+        pool = pool.filter(v => v.tier === 'low');
+      } else if (budget < 850) {
+        pool = pool.filter(v => v.tier === 'low' || v.tier === 'mid');
+      }
+      // Rotate array
+      const rot = simSeed % pool.length;
+      pool = pool.slice(rot).concat(pool.slice(0, rot));
+
+      let selected = [];
+      let spentOnStops = 0;
+      const multiplier = budget >= 2000 ? Math.max(2, Math.floor(budget / 800)) : 1;
+
+      for (const v of pool) {
+        if (selected.length >= 3) break;
+        const unitPrice = v.discount > 0 ? Math.round(v.price * (1 - v.discount / 100)) : v.price;
+        const cost = selected.length === 0 && multiplier > 1 ? unitPrice * multiplier : unitPrice;
+        if (spentOnStops + cost <= available) {
+          selected.push({
+            ...v,
+            finalCost: cost,
+            labelSuffix: selected.length === 0 && multiplier > 1 ? ` (باقة جماعية × ${multiplier})` : ''
+          });
+          spentOnStops += cost;
+        }
+      }
+
+      if (selected.length === 0) {
+        const fallbackCost = Math.max(35, Math.round(available * 0.8));
+        selected.push({
+          name: 'كشري وحلواني السلطان',
+          category: 'مطعم شعبي وحلويات',
+          item: 'وجبة اقتصادية ذكية',
+          discount: 15,
+          tag: 'على قد الإيد',
+          finalCost: fallbackCost,
+          labelSuffix: ''
+        });
+        spentOnStops = fallbackCost;
+      }
+
+      const totalSpent = spentOnStops + transportCost;
+      const remaining = Math.max(0, budget - totalSpent);
+
+      document.getElementById('simSummaryBadge').innerText = `الإجمالي: ${totalSpent} من ${budget} ج`;
+
+      // Render Bar & Legend
+      const colors = ['bg-navy', 'bg-emeraldBrand', 'bg-orangeBrand'];
+      let barHtml = '';
+      let legendHtml = '';
+
+      selected.forEach((s, idx) => {
+        const pct = Math.max(8, Math.round((s.finalCost / budget) * 100));
+        barHtml += `<div style="width:${pct}%" class="${colors[idx % colors.length]} h-full"></div>`;
+        legendHtml += `<span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full ${colors[idx % colors.length]}"></span>محطة ${idx + 1}: ${s.finalCost} ج</span>`;
+      });
+
+      if (transportCost > 0) {
+        const tPct = Math.max(6, Math.round((transportCost / budget) * 100));
+        barHtml += `<div style="width:${tPct}%" class="bg-amberBrand h-full"></div>`;
+        legendHtml += `<span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amberBrand"></span>مواصلات: ${transportCost} ج</span>`;
+      }
+      legendHtml += `<span class="text-emeraldBrand font-extrabold">متبقي: ${remaining} ج</span>`;
+
+      document.getElementById('simBudgetBar').innerHTML = barHtml;
+      document.getElementById('simLegend').innerHTML = legendHtml;
+
+      // Render Stop Cards
+      document.getElementById('simStopsContainer').innerHTML = selected.map((s, idx) => `
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-extrabold text-navy">المحطة ${idx + 1} · ${s.category}</span>
+              ${s.discount > 0 ? `<span class="px-2 py-0.5 rounded-full bg-orangeBrand text-white text-[10px] font-extrabold">خصم ${s.discount}% مطبّق</span>` : ''}
+            </div>
+            <div class="font-black text-base text-slate-900 mt-0.5">${s.name}${s.labelSuffix}</div>
+            <div class="text-xs text-slate-500 mt-0.5">القسم المقترح: ${s.item} · <span class="text-slate-700 font-bold">«${s.tag}»</span></div>
+          </div>
+          <div class="text-left shrink-0">
+            <span class="block font-black text-lg text-navy tabular-nums">${s.finalCost} ج</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // 4. Merchant Dashboard Screen Switcher
+    const merchantScreens = {
+      restaurant: {
+        src: 'assets/merchant_restaurant.png',
+        caption: 'لوحة التاجر: فصل ذكي بين متوسطات أسعار الأقسام والمنيو الكامل المعروض للزوار'
+      },
+      clinic: {
+        src: 'assets/merchant_clinic.png',
+        caption: 'لوحة مقدم الخدمة: مفتاح الحجز (ON/OFF) وإخفاء بيانات تواصل العميل حتى تأكيد الموعد'
+      },
+      analytics: {
+        src: 'assets/merchant_analytics.png',
+        caption: 'تحليلات الأداء: رسم بياني للزيارات اليومية وترتيبك المحلي مقارنة بمتوسط الفئة'
+      },
+      sentiment: {
+        src: 'assets/merchant_sentiment.png',
+        caption: 'تصنيف آراء العملاء: فرز تلقائي للتعليقات إلى إيجابي، سلبي، ومقترح'
+      }
+    };
+
+    function setMerchantScreen(key) {
+      const data = merchantScreens[key];
+      if (!data) return;
+      document.getElementById('merchantScreenImg').src = data.src;
+      document.getElementById('merchantScreenCaption').innerText = data.caption;
+
+      document.querySelectorAll('.m-tab').forEach(btn => {
+        btn.className = 'm-tab w-full text-right p-4 rounded-2xl border border-slate-200 bg-white hover:border-slate-300 transition flex items-start gap-3';
+      });
+      const active = document.getElementById(`mTab-${key}`);
+      active.className = 'm-tab w-full text-right p-4 rounded-2xl border-2 border-navy bg-navy/5 transition flex items-start gap-3';
+    }
+
+    // 5. Registration Form & Google Sheets Integration
+    const merchantCategoriesByTrack = {
+      'بائع منتج': [
+        'مطاعم وكافيهات',
+        'البقالة والسوبر ماركت',
+        'أماكن عامة وترفيهية (بلايستيشن / ملاهي / نوادي)',
+        'مكتبات وخدمات طلابية',
+        '__NEW__'
+      ],
+      'مقدم خدمة': [
+        'خدمات طبية (عيادات / مستشفيات / معامل)',
+        'صيانة وخدمات يومية (سيارات / أجهزة / منزلية)',
+        '__NEW__'
+      ]
+    };
+
+    function switchRegisterTab(tab) {
+      const isInd = tab === 'individual';
+      document.getElementById('individualForm').classList.toggle('hidden', !isInd);
+      document.getElementById('merchantForm').classList.toggle('hidden', isInd);
+      document.getElementById('formFeedback').classList.add('hidden');
+
+      const iTab = document.getElementById('regTab-individual');
+      const mTab = document.getElementById('regTab-merchant');
+      if (isInd) {
+        iTab.className = 'px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black bg-amberBrand text-navy-dark transition flex items-center gap-2';
+        mTab.className = 'px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white hover:bg-white/10 transition flex items-center gap-2';
+      } else {
+        mTab.className = 'px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black bg-emeraldBrand text-white transition flex items-center gap-2';
+        iTab.className = 'px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white hover:bg-white/10 transition flex items-center gap-2';
+      }
+    }
+
+    function updateMerchantCategories() {
+      const track = document.querySelector('input[name="track"]:checked').value;
+      const select = document.getElementById('merchantCategorySelect');
+      const label = document.getElementById('categorySelectLabel');
+      label.innerText = track === 'بائع منتج' ? 'نوع النشاط *' : 'نوع الخدمة *';
+
+      const list = merchantCategoriesByTrack[track] || [];
+      select.innerHTML = list.map(item => {
+        if (item === '__NEW__') {
+          return `<option value="__NEW__">+ خدمات / أنشطة أخرى (إضافة قسم جديد)</option>`;
+        }
+        return `<option value="${item}">${item}</option>`;
+      }).join('');
+      toggleCustomCategoryInput();
+    }
+
+    function toggleCustomCategoryInput() {
+      const val = document.getElementById('merchantCategorySelect').value;
+      const box = document.getElementById('customCategoryBox');
+      const input = document.getElementById('customCategoryInput');
+      if (val === '__NEW__') {
+        box.classList.remove('hidden');
+        input.required = true;
+      } else {
+        box.classList.add('hidden');
+        input.required = false;
+        input.value = '';
+      }
+    }
+
+    const STORAGE_KEY = 'akhook_eldaleel_leads_v1';
+
+    function getLocalLeads() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      } catch {
+        return [];
+      }
+    }
+
+    function updateLeadBadge() {
+      document.getElementById('navLeadCount').innerText = getLocalLeads().length;
+    }
+
+    async function submitToGoogleSheet(event, formType) {
+      event.preventDefault();
+      const form = event.target;
+      const formData = new FormData(form);
+      const feedback = document.getElementById('formFeedback');
+      const btn = formType === 'individual' ? document.getElementById('indSubmitBtn') : document.getElementById('merSubmitBtn');
+
+      const payload = {
+        timestamp: new Date().toLocaleString('ar-EG'),
+        type: formType === 'individual' ? 'فرد' : 'تاجر / مقدم خدمة',
+        name: formData.get('name') || formData.get('businessName'),
+        phone: formData.get('phone'),
+        track: formType === 'merchant' ? formData.get('track') : 'مستخدم فردي',
+        category: formType === 'merchant'
+          ? (formData.get('category') === '__NEW__' ? `قسم جديد مقترح: ${formData.get('customCategory')}` : formData.get('category'))
+          : formData.get('interest'),
+        area: formData.get('area')
+      };
+
+      const originalBtnHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '<span>جاري التسجيل...</span>';
+
+      // Save locally first so zero leads are ever lost
+      const leads = getLocalLeads();
+      leads.unshift(payload);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(leads));
+      updateLeadBadge();
+
+      // Send to Google Apps Script if URL is configured
+      let sentToCloud = false;
+      if (CONFIG.GOOGLE_SCRIPT_URL && CONFIG.GOOGLE_SCRIPT_URL.trim() !== "") {
+        try {
+          await fetch(CONFIG.GOOGLE_SCRIPT_URL.trim(), {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          sentToCloud = true;
+        } catch (err) {
+          console.error('Google Sheet sync error:', err);
+        }
+      }
+
+      btn.disabled = false;
+      btn.innerHTML = originalBtnHtml;
+      form.reset();
+      if (formType === 'merchant') updateMerchantCategories();
+
+      feedback.classList.remove('hidden', 'bg-red-50', 'text-red-700');
+      feedback.classList.add('bg-emerald-50', 'text-emeraldBrand', 'border', 'border-emerald-200');
+      feedback.innerHTML = sentToCloud
+        ? `تم تسجيل بياناتك بنجاح وإرسالها إلى سجل <strong>Google Sheets</strong> الخاص بفريق «أخوك الدليل»!`
+        : `تم حفظ تسجيلك بنجاح! <span class="block text-xs font-normal text-slate-600 mt-1">(ملاحظة للمشرف: السجل محفوظ محلياً ويمكنك تصديره CSV أو ربط رابط Google Apps Script في أعلى الكود للإرسال السحابي المباشر).</span>`;
+    }
+
+    // 6. Leads Preview & CSV Export Modal
+    function openLeadsModal() {
+      const leads = getLocalLeads();
+      const container = document.getElementById('leadsListContainer');
+      if (leads.length === 0) {
+        container.innerHTML = `<div class="p-8 text-center text-slate-400 font-bold">لا توجد تسجيلات مسجلة بعد. جرّب ملء النموذج في الصفحة!</div>`;
+      } else {
+        container.innerHTML = leads.map(l => `
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${l.type === 'فرد' ? 'bg-navy text-white' : 'bg-emeraldBrand text-white'}">${l.type}</span>
+              <strong class="text-slate-900 mr-1">${l.name}</strong>
+              <span class="text-slate-500 tabular-nums mr-2" dir="ltr">${l.phone}</span>
+              <div class="text-slate-600 mt-1">${l.track} · ${l.category} · ${l.area}</div>
+            </div>
+            <span class="text-[11px] text-slate-400">${l.timestamp}</span>
+          </div>
+        `).join('');
+      }
+      document.getElementById('leadsModal').classList.remove('hidden');
+    }
+
+    function closeLeadsModal() {
+      document.getElementById('leadsModal').classList.add('hidden');
+    }
+
+    function clearLocalLeads() {
+      localStorage.removeItem(STORAGE_KEY);
+      updateLeadBadge();
+      openLeadsModal();
+    }
+
+    function exportLeadsCSV() {
+      const leads = getLocalLeads();
+      if (leads.length === 0) return;
+      const headers = ['التاريخ والوقت', 'النوع', 'الاسم / النشاط', 'رقم التواصل', 'النمط', 'التخصص / الاهتمام', 'المنطقة'];
+      const rows = leads.map(l => [l.timestamp, l.type, l.name, l.phone, l.track, l.category, l.area]);
+      const csvContent = '\uFEFF' + [headers, ...rows].map(e => e.map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Akhouk_El_Daleel_Leads.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // 7. FAQ & Lightbox
+    function toggleFaq(btn) {
+      const content = btn.nextElementSibling;
+      const icon = btn.querySelector('svg');
+      content.classList.toggle('hidden');
+      if (icon) icon.classList.toggle('rotate-180');
+    }
+
+    function openLightbox(src, caption) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightboxCaption').innerText = caption || '';
+      document.getElementById('lightboxModal').classList.remove('hidden');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightboxModal').classList.add('hidden');
+    }
+  </script>
+</body>
+</html>
