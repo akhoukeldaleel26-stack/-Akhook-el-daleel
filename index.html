@@ -1320,34 +1320,34 @@
         : `بدون خصم مواصلات · صافي الخروجة المتاح: ${net} ج.م`;
     }
 
-    function runOutingSimulator() {
-      hasGeneratedOuting = true;
-      const inputEl = document.getElementById('budgetNumberInput');
-      const budget = Math.max(50, parseInt(inputEl.value || 50, 10));
-      inputEl.value = budget;
-
-      const useTransport = useTransport15;
+ const useTransport = useTransport15;
       const transportCost = useTransport ? Math.round(budget * 0.15) : 0;
-      const available = budget - transportCost;
+      const netBudget = budget - transportCost;
 
-      // بناء كل التوليفات الممكنة وتصفيتها لاستغلال 86% إلى 100% من صافي الميزانية
-      const maxMultiplier = Math.max(1, Math.floor(available / 360) + 1);
-      let allCombos = [];
+      const maxMult = Math.max(1, Math.floor(budget / 360) + 1);
+      let candidatePairs = [];
 
-      for (let mult = 1; mult <= maxMultiplier; mult++) {
+      for (let mult = 1; mult <= maxMult; mult++) {
         for (let i = 0; i < ASSIUT_FOOD_SPOTS.length; i++) {
           for (let j = 0; j < ASSIUT_HANGOUT_SPOTS.length; j++) {
             const f = ASSIUT_FOOD_SPOTS[i];
             const h = ASSIUT_HANGOUT_SPOTS[j];
-            const stopsCost = (f.price + h.price) * mult;
-            if (stopsCost <= available) {
-              const ratio = available > 0 ? (stopsCost / available) : 0;
-              const minPart = Math.min(f.price * mult, h.price * mult);
-              const isBalanced = available < 90 || minPart >= available * 0.18;
-              allCombos.push({
+            const rawFood = f.price * mult;
+            const rawHangout = h.price * mult;
+            const rawStops = rawFood + rawHangout;
+            const discountedStops = useTransport ? Math.round(rawStops * 0.85) : rawStops;
+
+            if (discountedStops <= budget && rawStops >= Math.max(25, netBudget * 0.65)) {
+              const ratio = netBudget > 0 ? (rawStops / netBudget) : 0;
+              const minPart = Math.min(rawFood, rawHangout);
+              const isBalanced = budget < 90 || minPart >= rawStops * 0.18;
+              candidatePairs.push({
                 sig: `${i}-${j}-${mult}`,
                 ratio,
-                stopsCost,
+                rawFood,
+                rawHangout,
+                rawStops,
+                discountedStops,
                 mult,
                 food: f,
                 hangout: h,
@@ -1358,38 +1358,61 @@
         }
       }
 
-      // الأولوية للخطط المتوازنة التي تستهلك من 86% إلى 100% من الميزانية المتاحة
-      let bestPool = allCombos.filter(c => c.ratio >= 0.86 && c.isBalanced);
-      if (bestPool.length === 0) {
-        bestPool = allCombos.filter(c => c.ratio >= 0.84);
-      }
-      if (bestPool.length === 0) {
-        allCombos.sort((a, b) => b.stopsCost - a.stopsCost);
-        bestPool = allCombos.slice(0, 6);
+      let pool = candidatePairs.filter(c => c.ratio >= 0.80 && c.isBalanced);
+      if (pool.length === 0) pool = candidatePairs.filter(c => c.ratio >= 0.72);
+      if (pool.length === 0) {
+        let fallbackList = [];
+        for (let i = 0; i < ASSIUT_FOOD_SPOTS.length; i++) {
+          for (let j = 0; j < ASSIUT_HANGOUT_SPOTS.length; j++) {
+            const f = ASSIUT_FOOD_SPOTS[i];
+            const h = ASSIUT_HANGOUT_SPOTS[j];
+            const rawStops = f.price + h.price;
+            const effStops = useTransport ? Math.round(rawStops * 0.85) : rawStops;
+            if (effStops <= budget) {
+              fallbackList.push({
+                sig: `${i}-${j}-1`,
+                rawFood: f.price,
+                rawHangout: h.price,
+                rawStops,
+                discountedStops: effStops,
+                mult: 1,
+                food: f,
+                hangout: h
+              });
+            }
+          }
+        }
+        fallbackList.sort((a, b) => b.discountedStops - a.discountedStops);
+        pool = fallbackList.slice(0, 6);
       }
 
-      // منع تكرار نفس الخطة مرتين متتاليتين
-      let distinctPool = bestPool.filter(c => c.sig !== lastComboSignature);
-      if (distinctPool.length === 0) distinctPool = bestPool;
+      let distinctPool = pool.filter(c => c.sig !== lastComboSignature);
+      if (distinctPool.length === 0) distinctPool = pool;
 
       let chosen;
       if (distinctPool.length > 0) {
         chosen = distinctPool[Math.floor(Math.random() * distinctPool.length)];
         lastComboSignature = chosen.sig;
       } else {
-        const fPrice = Math.max(22, Math.floor(available * 0.62));
-        const hPrice = Math.max(12, available - fPrice);
+        const rawF = Math.max(20, Math.floor((useTransport ? netBudget : budget) * 0.58));
+        const rawH = Math.max(12, (useTransport ? netBudget : budget) - rawF);
         chosen = {
           mult: 1,
-          food: { name: 'سندوتشات سريعة اقتصادية', place: 'محيط الجامعة · أسيوط', price: fPrice, offer: 'خصم 10% للطلاب' },
-          hangout: { name: 'مشروب ساخن أو عصير فريش', place: 'شارع الجمهورية · أسيوط', price: hPrice, offer: 'عرض التوفير' }
+          rawFood: rawF,
+          rawHangout: rawH,
+          rawStops: rawF + rawH,
+          food: { name: 'سندوتشات سريعة اقتصادية', place: 'محيط الجامعة · أسيوط', price: rawF, offer: 'خصم 10% للطلاب' },
+          hangout: { name: 'مشروب ساخن أو عصير فريش', place: 'شارع الجمهورية · أسيوط', price: rawH, offer: 'عرض التوفير' }
         };
       }
 
-      const foodTotal = chosen.food.price * chosen.mult;
-      const hangoutTotal = chosen.hangout.price * chosen.mult;
+      const rawFoodTotal = chosen.rawFood;
+      const rawHangoutTotal = chosen.rawHangout;
+      const foodTotal = useTransport ? Math.round(rawFoodTotal * 0.85) : rawFoodTotal;
+      const hangoutTotal = useTransport ? Math.round(rawHangoutTotal * 0.85) : rawHangoutTotal;
       const stopsTotal = foodTotal + hangoutTotal;
-      const grandTotal = stopsTotal + transportCost;
+      const actualTransportDeducted = useTransport ? (rawFoodTotal + rawHangoutTotal - stopsTotal) : 0;
+      const grandTotal = stopsTotal + actualTransportDeducted;
       const remaining = Math.max(0, budget - grandTotal);
 
       let tierLabel = 'خروجة متكاملة على قد الميزانية';
@@ -1404,15 +1427,64 @@
       const transportCardHtml = useTransport ? `
             <div class="p-4 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/25 border border-emeraldBrand/40">
               <div class="flex items-center justify-between mb-2">
-                <span class="text-[11px] font-black text-emerald-800 dark:text-emerald-300 bg-emeraldBrand/20 px-2.5 py-0.5 rounded-full">3. بند المواصلات (15%)</span>
-                <span class="text-base font-black text-emerald-700 dark:text-emerald-300">~ ${transportCost} ج.م</span>
+                <span class="text-[11px] font-black text-emerald-800 dark:text-emerald-300 bg-emeraldBrand/20 px-2.5 py-0.5 rounded-full">3. المواصلات (15%)</span>
+                <span class="text-base font-black text-emerald-700 dark:text-emerald-300">~ ${actualTransportDeducted} ج.م</span>
               </div>
-              <h4 class="font-black text-sm sm:text-base text-slate-900 dark:text-white mb-1">مخصّصة على جنب للمواصلات</h4>
-              <p class="text-xs text-slate-600 dark:text-slate-300 mb-2.5">تأمين ذهابك وعودتك في أسيوط</p>
+              <h4 class="font-black text-sm sm:text-base text-slate-900 dark:text-white mb-1">مخصومة من الأكل والكافيه</h4>
+              <p class="text-xs text-slate-600 dark:text-slate-300 mb-2.5">أصلهما ${rawFoodTotal + rawHangoutTotal} ج.م ← بعد 15%: ${stopsTotal} ج.م</p>
               <span class="inline-block px-2.5 py-1 rounded-lg bg-emeraldBrand/15 text-emerald-800 dark:text-emerald-300 text-[11px] font-extrabold">
-                مخصومة تلقائياً من الـ ${budget} ج.م
+                المخصوم فعلياً: ${actualTransportDeducted} ج.م
               </span>
             </div>` : '';
+
+      document.getElementById('simOutputContainer').innerHTML = `
+        <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-emeraldBrand/40 shadow-sm animate-fade-up">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-200/80 dark:border-slate-800">
+            <span class="px-3 py-1 rounded-full bg-emeraldBrand/15 text-emerald-700 dark:text-emerald-300 text-xs font-black">
+              ${tierLabel} · ${useTransport ? `بعد خصم 15%: ${stopsTotal} ج.م (مخصوم ${actualTransportDeducted} ج.م)` : `بدون خصم: ${stopsTotal} ج.م`}
+            </span>
+            <span class="text-xs font-extrabold text-slate-500 dark:text-slate-400">
+              متبقي في جيبك: <strong class="text-emeraldBrand">${remaining} ج.م</strong>
+            </span>
+          </div>
+
+          <div class="grid ${useTransport ? 'sm:grid-cols-3' : 'sm:grid-cols-2'} gap-4 mb-5">
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-[11px] font-black text-navy dark:text-blue-300 bg-navy/10 dark:bg-navy/30 px-2.5 py-0.5 rounded-full">1. محطة الأكل</span>
+                <span class="text-base font-black text-slate-900 dark:text-white">~ ${foodTotal} ج.م</span>
+              </div>
+              <h4 class="font-black text-sm sm:text-base text-slate-900 dark:text-white mb-1">${chosen.food.name}</h4>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mb-2.5">${useTransport ? `السعر قبل 15%: ${rawFoodTotal} ج.م` : chosen.food.place}</p>
+              <span class="inline-block px-2.5 py-1 rounded-lg bg-amberBrand/15 text-amber-800 dark:text-amberBrand text-[11px] font-extrabold">
+                ${chosen.food.offer}
+              </span>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-[11px] font-black text-emerald-700 dark:text-emerald-300 bg-emeraldBrand/15 px-2.5 py-0.5 rounded-full">2. كافيه أو ترفيه</span>
+                <span class="text-base font-black text-slate-900 dark:text-white">~ ${hangoutTotal} ج.م</span>
+              </div>
+              <h4 class="font-black text-sm sm:text-base text-slate-900 dark:text-white mb-1">${chosen.hangout.name}</h4>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mb-2.5">${useTransport ? `السعر قبل 15%: ${rawHangoutTotal} ج.م` : chosen.hangout.place}</p>
+              <span class="inline-block px-2.5 py-1 rounded-lg bg-amberBrand/15 text-amber-800 dark:text-amberBrand text-[11px] font-extrabold">
+                ${chosen.hangout.offer}
+              </span>
+            </div>
+            ${transportCardHtml}
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-200/80 dark:border-slate-800 text-xs sm:text-sm font-extrabold">
+            <span class="text-slate-600 dark:text-slate-300">
+              ${useTransport ? `بعد خصم 15%: ${stopsTotal} ج.م + المخصوم: ${actualTransportDeducted} ج.م` : 'بدون بند مواصلات'}
+            </span>
+            <span class="text-slate-900 dark:text-white">
+              إجمالي الخطة: <strong class="text-lg text-navy dark:text-amberBrand">${grandTotal} ج.م</strong> <span class="text-xs text-slate-400">(من أصل ${budget} ج.م)</span>
+            </span>
+          </div>
+        </div>
+      `;
 
       document.getElementById('simOutputContainer').innerHTML = `
         <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-emeraldBrand/40 shadow-sm animate-fade-up">
